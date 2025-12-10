@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Completa de Animaciones CSS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+            padding-bottom: 3rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 0;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-bottom: 2px solid #334155;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(56, 189, 248, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(650px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .animation-card {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border: 1px solid #334155;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .animation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-header {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.6rem;
+            color: #38bdf8;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-subtitle {
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+
+        .definition, .syntax, .example, .code-examples {
+            margin-bottom: 1.5rem;
+        }
+
+        .definition h3, .syntax h3, .example h3, .code-examples h3 {
+            color: #f8fafc;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .definition h3::before {
+            content: "📖";
+        }
+
+        .syntax h3::before {
+            content: "💻";
+        }
+
+        .example h3::before {
+            content: "✨";
+        }
+
+        .code-examples h3::before {
+            content: "📝";
+        }
+
+        .definition p, .syntax p, .example p {
+            color: #cbd5e1;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .demo-box {
+            width: 100%;
+            height: 160px;
+            background-color: #0f172a;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 1rem 0;
+            border: 1px solid #334155;
+            overflow: hidden;
+        }
+
+        .demo-element {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #0f172a;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .code-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .code-block {
+            background-color: #0f172a;
+            border-radius: 8px;
+            padding: 1.2rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            border: 1px solid #334155;
+            height: fit-content;
+        }
+
+        .code-block pre {
+            white-space: pre-wrap;
+            margin: 0;
+        }
+
+        .css-code {
+            border-left: 4px solid #38bdf8;
+        }
+
+        .html-code {
+            border-left: 4px solid #10b981;
+        }
+
+        .property {
+            color: #60a5fa;
+        }
+
+        .value {
+            color: #34d399;
+        }
+
+        .selector {
+            color: #f472b6;
+        }
+
+        .tag {
+            color: #7dd3fc;
+        }
+
+        .attribute {
+            color: #fbbf24;
+        }
+
+        .comment {
+            color: #6b7280;
+            font-style: italic;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+        }
+
+        .controls {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 0.6rem 1.2rem;
+            background-color: #334155;
+            color: #e2e8f0;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            font-weight: 500;
+        }
+
+        button:hover {
+            background-color: #475569;
+            transform: translateY(-2px);
+        }
+
+        /* Animaciones específicas */
+        
+        /* 1. Transiciones */
+        .transition-demo {
+            transition: all 0.5s ease;
+        }
+        
+        .transition-demo:hover {
+            transform: scale(1.2) rotate(10deg);
+            background: linear-gradient(135deg, #f472b6, #fb7185);
+        }
+
+        /* 2. Animaciones con keyframes */
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(100px); }
+            100% { transform: translateX(0); }
+        }
+        
+        .keyframe-demo {
+            animation: slide 3s infinite ease-in-out;
+        }
+
+        /* 3. Transformaciones */
+        .transform-demo {
+            transition: transform 0.7s;
+        }
+        
+        .transform-active {
+            transform: rotate(180deg) scale(1.3) translateX(20px);
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        }
+
+        /* 4. Animaciones múltiples pasos */
+        @keyframes multi-step {
+            0% {
+                transform: translateY(0) scale(1);
+                background: linear-gradient(135deg, #38bdf8, #818cf8);
+            }
+            25% {
+                transform: translateY(-40px) scale(1.1);
+                background: linear-gradient(135deg, #818cf8, #c084fc);
+            }
+            50% {
+                transform: translateY(0) scale(1);
+                background: linear-gradient(135deg, #c084fc, #f472b6);
+            }
+            75% {
+                transform: translateY(40px) scale(1.1);
+                background: linear-gradient(135deg, #f472b6, #fb7185);
+            }
+            100% {
+                transform: translateY(0) scale(1);
+                background: linear-gradient(135deg, #38bdf8, #818cf8);
+            }
+        }
+        
+        .multi-step-demo {
+            animation: multi-step 4s infinite ease-in-out;
+        }
+
+        /* 5. Animaciones con delays */
+        @keyframes color-change {
+            0% { background-color: #38bdf8; }
+            33% { background-color: #818cf8; }
+            66% { background-color: #f472b6; }
+            100% { background-color: #38bdf8; }
+        }
+        
+        .delay-demo {
+            animation: color-change 6s infinite;
+            animation-delay: 1s;
+        }
+
+        /* 6. Animaciones pausables */
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .pausable-demo {
+            animation: rotate 5s infinite linear;
+            animation-play-state: running;
+        }
+
+        /* 7. Animaciones de entrada */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .entrance-demo {
+            animation: fadeIn 2s ease-out;
+        }
+
+        /* 8. Animaciones de salida */
+        @keyframes fadeOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.5); }
+        }
+        
+        .exit-demo {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .exit-active {
+            animation: fadeOut 1.5s ease-in forwards;
+        }
+
+        /* 9. Animaciones con timing functions */
+        .timing-demo {
+            width: 60px;
+            height: 60px;
+            position: relative;
+        }
+        
+        .timing-demo::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 8px;
+            background-color: rgba(56, 189, 248, 0.3);
+            bottom: 0;
+            border-radius: 4px;
+        }
+        
+        .timing-ball {
+            width: 20px;
+            height: 20px;
+            background-color: #38bdf8;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            animation: moveBall 3s infinite;
+        }
+        
+        @keyframes moveBall {
+            0%, 100% { left: 0; }
+            50% { left: 40px; }
+        }
+        
+        .linear-ball { animation-timing-function: linear; }
+        .ease-ball { animation-timing-function: ease; }
+        .ease-in-ball { animation-timing-function: ease-in; }
+        .ease-out-ball { animation-timing-function: ease-out; }
+        .ease-in-out-ball { animation-timing-function: ease-in-out; }
+        .cubic-ball { animation-timing-function: cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+
+        /* 10. Animaciones 3D */
+        @keyframes flip3D {
+            0% { transform: perspective(500px) rotateY(0); }
+            100% { transform: perspective(500px) rotateY(360deg); }
+        }
+        
+        .transform-3d-demo {
+            animation: flip3D 4s infinite linear;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .code-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Guía Completa de Animaciones CSS</h1>
+            <p class="subtitle">Descubre todos los tipos de animaciones CSS con definiciones, sintaxis, ejemplos prácticos y código HTML + CSS correspondiente.</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="content-grid">
+            
+            <!-- Tarjeta 1: Transiciones -->
+            <div class="animation-card">
+                <div class="card-header">
+                    <h2 class="card-title">1. Transiciones CSS</h2>
+                    <p class="card-subtitle">transition, transition-property, transition-duration, etc.</p>
+                </div>
+                
+                <div class="definition">
+                    <h3>Definición</h3>
+                    <p>Permiten cambiar propiedades CSS de manera suave durante un período determinado. Se activan cuando un elemento cambia de estado (como al hacer hover).</p>
+                </div>
+                
+                <div class="syntax">
+                    <h3>Sintaxis</h3>
+                    <p><code>transition: property duration timing-function delay;</code></p>
+                </div>
+                
+                <div class="example">
+                    <h3>Ejemplo</h3>
+                    <p>Pasa el cursor sobre el cuadrado para ver la transición:</p>
+                    <div class="demo-box">
+                        <div class="demo-element transition-demo">Hover</div>
+                    </div>
+                </div>
+                
+                <div class="code-examples">
+                    <h3>Código HTML + CSS</h3>
+                    <div class="code-container">
+                        <div class="code-block html-code">
+                            <h4>HTML</h4>
+                            <pre><code><span class="comment">&lt;!-- Estructura básica --&gt;</span>
+&lt;div class="<span class="attribute">contenedor</span>"&gt;
+  &lt;div class="<span class="attribute">caja animada</span>"&gt;
+    Pasa el cursor
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                        
+                        <div class="code-block css-code">
+                            <h4>CSS</h4>
+                            <pre><code><span class="selector">.caja.animada</span> {
+  <span class="property">width</span>: <span class="value">100px</span>;
+  <span class="property">height</span>: <span class="value">100px</span>;
+  <span class="property">background</span>: <span class="value">#38bdf8</span>;
+  <span class="property">transition</span>: <span class="value">all 0.5s ease</span>;
+}
+
+<span class="selector">.caja.animada:hover</span> {
+  <span class="property">transform</span>: <span class="value">scale(1.2) rotate(10deg)</span>;
+  <span class="property">background</span>: <span class="value">#f472b6</span>;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tarjeta 2: Animaciones con @keyframes -->
+            <div class="animation-card">
+                <div class="card-header">
+                    <h2 class="card-title">2. Animaciones con @keyframes</h2>
+                    <p class="card-subtitle">animation, animation-name, animation-duration, etc.</p>
+                </div>
+                
+                <div class="definition">
+                    <h3>Definición</h3>
+                    <p>Permiten crear animaciones complejas con múltiples pasos definidos mediante fotogramas clave (@keyframes). Ofrecen más control que las transiciones.</p>
+                </div>
+                
+                <div class="syntax">
+                    <h3>Sintaxis</h3>
+                    <p><code>animation: name duration timing-function delay iteration-count direction fill-mode;</code></p>
+                </div>
+                
+                <div class="example">
+                    <h3>Ejemplo</h3>
+                    <p>Animación infinita de ida y vuelta:</p>
+                    <div class="demo-box">
+                        <div class="demo-element keyframe-demo">Slide</div>
+                    </div>
+                </div>
+                
+                <div class="code-examples">
+                    <h3>Código HTML + CSS</h3>
+                    <div class="code-container">
+                        <div class="code-block html-code">
+                            <h4>HTML</h4>
+                            <pre><code><span class="comment">&lt;!-- Elemento a animar --&gt;</span>
+&lt;div class="<span class="attribute">contenedor</span>"&gt;
+  &lt;div class="<span class="attribute">caja deslizante</span>"&gt;
+    Deslizándose
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                        
+                        <div class="code-block css-code">
+                            <h4>CSS</h4>
+                            <pre><code><span class="comment">/* Definición de la animación */</span>
+<span class="selector">@keyframes deslizar</span> {
+  <span class="value">0%</span> { <span class="property">transform</span>: <span class="value">translateX(0)</span>; }
+  <span class="value">50%</span> { <span class="property">transform</span>: <span class="value">translateX(100px)</span>; }
+  <span class="value">100%</span> { <span class="property">transform</span>: <span class="value">translateX(0)</span>; }
+}
+
+<span class="selector">.caja.deslizante</span> {
+  <span class="property">width</span>: <span class="value">100px</span>;
+  <span class="property">height</span>: <span class="value">100px</span>;
+  <span class="property">background</span>: <span class="value">#38bdf8</span>;
+  <span class="property">animation</span>: <span class="value">deslizar 3s infinite ease-in-out</span>;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tarjeta 3: Transformaciones -->
+            <div class="animation-card">
+                <div class="card-header">
+                    <h2 class="card-title">3. Transformaciones CSS</h2>
+                    <p class="card-subtitle">transform, transform-origin, transform-style</p>
+                </div>
+                
+                <div class="definition">
+                    <h3>Definición</h3>
+                    <p>Permiten modificar la forma, posición y tamaño de un elemento en 2D o 3D. Se usan comúnmente con transiciones o animaciones para crear efectos visuales.</p>
+                </div>
+                
+                <div class="syntax">
+                    <h3>Sintaxis</h3>
+                    <p><code>transform: function(value);</code></p>
+                </div>
+                
+                <div class="example">
+                    <h3>Ejemplo</h3>
+                    <p>Click en el botón para aplicar transformaciones:</p>
+                    <div class="demo-box">
+                        <div class="demo-element transform-demo" id="transform-demo">Click</div>
+                    </div>
+                    <div class="controls">
+                        <button onclick="toggleTransform()">Aplicar Transformación</button>
+                    </div>
+                </div>
+                
+                <div class="code-examples">
+                    <h3>Código HTML + CSS</h3>
+                    <div class="code-container">
+                        <div class="code-block html-code">
+                            <h4>HTML</h4>
+                            <pre><code><span class="comment">&lt;!-- Elemento con transformación --&gt;</span>
+&lt;div class="<span class="attribute">contenedor</span>"&gt;
+  &lt;div class="<span class="attribute">caja transformable</span>" id="<span class="attribute">miCaja</span>"&gt;
+    Haz clic
+  &lt;/div&gt;
+  &lt;button onclick="<span class="attribute">transformarCaja()</span>"&gt;
+    Transformar
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                        
+                        <div class="code-block css-code">
+                            <h4>CSS</h4>
+                            <pre><code><span class="selector">.caja.transformable</span> {
+  <span class="property">width</span>: <span class="value">100px</span>;
+  <span class="property">height</span>: <span class="value">100px</span>;
+  <span class="property">background</span>: <span class="value">#38bdf8</span>;
+  <span class="property">transition</span>: <span class="value">transform 0.7s ease</span>;
+}
+
+<span class="selector">.caja.transformable.transformada</span> {
+  <span class="property">transform</span>: <span class="value">rotate(180deg) scale(1.3) translateX(20px)</span>;
+  <span class="property">background</span>: <span class="value">#f59e0b</span>;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tarjeta 4: Animaciones de múltiples pasos -->
+            <div class="animation-card">
+                <div class="card-header">
+                    <h2 class="card-title">4. Animaciones de Múltiples Pasos</h2>
+                    <p class="card-subtitle">@keyframes con múltiples porcentajes</p>
+                </div>
+                
+                <div class="definition">
+                    <h3>Definición</h3>
+                    <p>Animaciones que definen varios estados intermedios (porcentajes) entre el inicio (0%) y el final (100%) de la animación, permitiendo trayectorias complejas.</p>
+                </div>
+                
+                <div class="syntax">
+                    <h3>Sintaxis</h3>
+                    <p><code>@keyframes name { 0% {...} 25% {...} 50% {...} 100% {...} }</code></p>
+                </div>
+                
+                <div class="example">
+                    <h3>Ejemplo</h3>
+                    <p>Animación con 4 pasos diferentes:</p>
+                    <div class="demo-box">
+                        <div class="demo-element multi-step-demo">Steps</div>
+                    </div>
+                </div>
+                
+                <div class="code-examples">
+                    <h3>Código HTML + CSS</h3>
+                    <div class="code-container">
+                        <div class="code-block html-code">
+                            <h4>HTML</h4>
+                            <pre><code><span class="comment">&lt;!-- Elemento con animación múltiple --&gt;</span>
+&lt;div class="<span class="attribute">contenedor</span>"&gt;
+  &lt;div class="<span class="attribute">caja pasos</span>"&gt;
+    Pasos
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                        
+                        <div class="code-block css-code">
+                            <h4>CSS</h4>
+<pre><code><span class="selector">@keyframes multiples-pasos</span> {
+  <span class="value">0%</span> {
+    <span class="property">transform</span>: <span class="value">translateY(0) scale(1)</span>;
+    <span class="property">background</span>: <span class="value">#38bdf8</span>;
+  }
+  <span class="value">25%</span> {
+    <span class="property">transform</span>: <span class="value">translateY(-40px) scale(1.1)</span>;
+    <span class="property">background</span>: <span class="value">#818cf8</span>;
+  }
+  <span class="value">50%</span> {
+    <span class="property">transform</span>: <span class="value">translateY(0) scale(1)</span>;
+    <span class="property">background</span>: <span class="value">#c084fc</span>;
+  }
+  <span class="value">75%</span> {
+    <span class="property">transform</span>: <span class="value">translateY(40px) scale(1.1)</span>;
+    <span class="property">background</span>: <span class="value">#f472b6</span>;
+  }
+  <span class="value">100%</span> {
+    <span class="property">transform</span>: <span class="value">translateY(0) scale(1)</span>;
+    <span class="property">background</span>: <span class="value">#38bdf8</span>;
+  }
+}
+
+<span class="selector">.caja.pasos</span> {
+  <span class="property">animation</span>: <span class="value">multiples-pasos 4s infinite ease-in-out</span>;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tarjeta 5: Animaciones con delays -->
+            <div class="animation-card">
+                <div class="card-header">
+                    <h2 class="card-title">5. Animaciones con Retraso (Delay)</h2>
+                    <p class="card-subtitle">animation-delay, transition-delay</p>
+                </div>
+                
+                <div class="definition">
+                    <h3>Definición</h3>
+                    <p>Propiedad que especifica el tiempo de espera antes de que una animación o transición comience. Útil para crear secuencias animadas.</p>
+                </div>
+                
+                <div class="syntax">
+                    <h3>Sintaxis</h3>
+                    <p><code>animation-delay: time;</code> o <code>transition-delay: time;</code></p>
+                </div>
+                
+                <div class="example">
+                    <h3>Ejemplo</h3>
+                    <p>Animación que comienza después de 1 segundo:</p>
+                    <div class="demo-box">
+                        <div class="demo-element delay-demo">Delay</div>
+                    </div>
+                </div>
+                
+                <div class="code-examples">
+                    <h3>Código HTML + CSS</h3>
+                    <div class="code-container">
+                        <div class="code-block html-code">
+                            <h4>HTML</h4>
+                            <pre><code><span class="comment">&lt;!-- Elemento con retraso --&gt;</span>
+&lt;div class="<span class="attribute">contenedor</span>"&gt;
+  &lt;div class="<span class="attribute">caja con-retraso</span>"&gt;
+    Espera 1s
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                        
+                        <div class="code-block css-code">
+                            <h4>CSS</h4>
+<pre><code><span class="selector">@keyframes cambio-color</span> {
+  <span class="value">0%</span> { <span class="property">background-color</span>: <span class="value">#38bdf8</span>; }
+  <span class="value">33%</span> { <span class="property">background-color</span>: <span class="value">#818cf8</span>; }
+  <span class="value">66%</span> { <span class="property">background-color</span>: <span class="value">#f472b6</span>; }
+  <span class="value">100%</span> { <span class="property">background-color</span>: <span class="value">#38bdf8</span>; }
+}
+
+<span class="selector">.caja.con-retraso</span> {
+  <span class="property">width</span>: <span class="value">100px</span>;
+  <span class="property">height</span>: <span class="value">100px</span>;
+  <span class="property">animation</span>: <span class="value">cambio-color 6s infinite</span>;
+  <span class="property">animation-delay</span>: <span class="value">1s</span>;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tarjeta 6: Animaciones pausables -->
+            <div class="animation-card">
+                <div class="card-header">
+                    <h2 class="card-title">6. Animaciones Pausables</h2>
+                    <p class="card-subtitle">animation-play-state</p>
+                </div>
+                
+                <div class="definition">
+                    <h3>Definición</h3>
+                    <p>Permite pausar y reanudar una animación mediante la propiedad animation-play-state. Puede ser "running" (ejecutándose) o "paused" (pausada).</p>
+                </div>
+                
+                <div class="syntax">
+                    <h3>Sintaxis</h3>
+                    <p><code>animation-play-state: running | paused;</code></p>
+                </div>
+                
+                <div class="example">
+                    <h3>Ejemplo</h3>
+                    <p>Usa los botones para controlar la animación:</p>
+                    <div class="demo-box">
+                        <div class="demo-element pausable-demo" id="pausable-demo">Spin</div>
+                    </div>
+                    <div class="controls">
+                        <button onclick="playAnimation()">Reproducir</button>
+                        <button onclick="pauseAnimation()">Pausar</button>
+                    </div>
+                </div>
+                
+                <div class="code-examples">
+                    <h3>Código HTML + CSS</h3>
+                    <div class="code-container">
+                        <div class="code-block html-code">
+                            <h4>HTML</h4>
+                            <pre><code><span class="comment">&lt;!-- Elemento con animación pausable --&gt;</span>
+&lt;div class="<span class="attribute">contenedor</span>"&gt;
+  &lt;div class="<span class="attribute">caja giratoria</span>" id="<span class="attribute">girarCaja</span>"&gt;
+    Girando
+  &lt;/div&gt;
+  &lt;button onclick="<span class="attribute">pausarAnimacion()</span>"&gt;
+    Pausar
+  &lt;/button&gt;
+  &lt;button onclick="<span class="attribute">reanudarAnimacion()</span>"&gt;
+    Reanudar
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                        
+                        <div class="code-block css-code">
+                            <h4>CSS</h4>
+<pre><code><span class="selector">@keyframes rotar</span> {
+  <span class="value">from</span> { <span class="property">transform</span>: <span class="value">rotate(0deg)</span>; }
+  <span class="value">to</span> { <span class="property">transform</span>: <span class="value">rotate(360deg)</span>; }
+}
+
+<span class="selector">.caja.giratoria</span> {
+  <span class="property">width</span>: <span class="value">100px</span>;
+  <span class="property">height</span>: <span class="value">100px</span>;
+  <span class="property">background</span>: <span class="value">#38bdf8</span>;
+  <span class="property">animation</span>: <span class="value">rotar 5s infinite linear</span>;
+  <span class="property">animation-play-state</span>: <span class="value">running</span>;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tarjeta 7: Animaciones de entrada -->
+            <div class="animation-card">
+                <div class="card-header">
+                    <h2 class="card-title">7. Animaciones de Entrada</h2>
+                    <p class="card-subtitle">Aparecer, desvanecerse, deslizarse</p>
+                </div>
+                
+                <div class="definition">
+                    <h3>Definición</h3>
+                    <p>Animaciones que se utilizan cuando un elemento aparece en la pantalla. Suelen incluir efectos de fade in, slide in, zoom in, etc.</p>
+                </div>
+                
+                <div class="syntax">
+                    <h3>Sintaxis</h3>
+                    <p><code>@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }</code></p>
+                </div>
+                
+                <div class="example">
+                    <h3>Ejemplo</h3>
+                    <p>Click para activar la animación de entrada:</p>
+                    <div class="demo-box">
+                        <div class="demo-element" id="entrance-demo" style="opacity: 0;">Fade In</div>
+                    </div>
+                    <div class="controls">
+                        <button onclick="triggerEntrance()">Mostrar Elemento</button>
+                    </div>
+                </div>
+                
+                <div class="code-examples">
+                    <h3>Código HTML + CSS</h3>
+                    <div class="code-container">
+                        <div class="code-block html-code">
+                            <h4>HTML</h4>
+                            <pre><code><span class="comment">&lt;!-- Elemento con animación de entrada --&gt;</span>
+&lt;div class="<span class="attribute">contenedor</span>"&gt;
+  &lt;div class="<span class="attribute">caja entrada</span>" id="<span class="attribute">cajaEntrada</span>"&gt;
+    Apareciendo
+  &lt;/div&gt;
+  &lt;button onclick="<span class="attribute">mostrarCaja()</span>"&gt;
+    Mostrar
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                        
+                        <div class="code-block css-code">
+                            <h4>CSS</h4>
+<pre><code><span class="selector">@keyframes aparecer</span> {
+  <span class="value">from</span> {
+    <span class="property">opacity</span>: <span class="value">0</span>;
+    <span class="property">transform</span>: <span class="value">translateY(20px)</span>;
+  }
+  <span class="value">to</span> {
+    <span class="property">opacity</span>: <span class="value">1</span>;
+    <span class="property">transform</span>: <span class="value">translateY(0)</span>;
+  }
+}
+
+<span class="selector">.caja.entrada</span> {
+  <span class="property">width</span>: <span class="value">100px</span>;
+  <span class="property">height</span>: <span class="value">100px</span>;
+  <span class="property">background</span>: <span class="value">#38bdf8</span>;
+  <span class="property">opacity</span>: <span class="value">0</span>;
+}
+
+<span class="selector">.caja.entrada.mostrar</span> {
+  <span class="property">animation</span>: <span class="value">aparecer 2s ease-out forwards</span>;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tarjeta 8: Animaciones de salida -->
+            <div class="animation-card">
+                <div class="card-header">
+                    <h2 class="card-title">8. Animaciones de Salida</h2>
+                    <p class="card-subtitle">Desaparecer, deslizarse fuera, encogerse</p>
+                </div>
+                
+                <div class="definition">
+                    <h3>Definición</h3>
+                    <p>Animaciones que se utilizan cuando un elemento desaparece de la pantalla. Suelen incluir efectos de fade out, slide out, zoom out, etc.</p>
+                </div>
+                
+                <div class="syntax">
+                    <h3>Sintaxis</h3>
+                    <p><code>@keyframes fadeOut { from {opacity:1;} to {opacity:0;} }</code></p>
+                </div>
+                
+                <div class="example">
+                    <h3>Ejemplo</h3>
+                    <p>Click para activar la animación de salida:</p>
+                    <div class="demo-box">
+                        <div class="demo-element exit-demo" id="exit-demo">Fade Out</div>
+                    </div>
+                    <div class="controls">
+                        <button onclick="triggerExit()">Ocultar Elemento</button>
+                    </div>
+                </div>
+                
+                <div class="code-examples">
+                    <h3>Código HTML + CSS</h3>
+                    <div class="code-container">
+                        <div class="code-block html-code">
+                            <h4>HTML</h4>
+                            <pre><code><span class="comment">&lt;!-- Elemento con animación de salida --&gt;</span>
+&lt;div class="<span class="attribute">contenedor</span>"&gt;
+  &lt;div class="<span class="attribute">caja salida</span>" id="<span class="attribute">cajaSalida</span>"&gt;
+    Desapareciendo
+  &lt;/div&gt;
+  &lt;button onclick="<span class="attribute">ocultarCaja()</span>"&gt;
+    Ocultar
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                        
+                        <div class="code-block css-code">
+                            <h4>CSS</h4>
+<pre><code><span class="selector">@keyframes desaparecer</span> {
+  <span class="value">from</span> {
+    <span class="property">opacity</span>: <span class="value">1</span>;
+    <span class="property">transform</span>: <span class="value">scale(1)</span>;
+  }
+  <span class="value">to</span> {
+    <span class="property">opacity</span>: <span class="value">0</span>;
+    <span class="property">transform</span>: <span class="value">scale(0.5)</span>;
+  }
+}
+
+<span class="selector">.caja.salida</span> {
+  <span class="property">width</span>: <span class="value">100px</span>;
+  <span class="property">height</span>: <span class="value">100px</span>;
+  <span class="property">background</span>: <span class="value">#38bdf8</span>;
+  <span class="property">opacity</span>: <span class="value">1</span>;
+  <span class="property">transform</span>: <span class="value">scale(1)</span>;
+}
+
+<span class="selector">.caja.salida.ocultar</span> {
+  <span class="property">animation</span>: <span class="value">desaparecer 1.5s ease-in forwards</span>;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tarjeta 9: Timing Functions -->
+            <div class="animation-card">
+                <div class="card-header">
+                    <h2 class="card-title">9. Funciones de Temporización</h2>
+                    <p class="card-subtitle">ease, linear, ease-in, ease-out, cubic-bezier()</p>
+                </div>
+                
+                <div class="definition">
+                    <h3>Definición</h3>
+                    <p>Definen la curva de velocidad de una animación, controlando cómo progresa a lo largo del tiempo. Pueden crear efectos de aceleración, desaceleración, etc.</p>
+                </div>
+                
+                <div class="syntax">
+                    <h3>Sintaxis</h3>
+                    <p><code>animation-timing-function: value;</code> o <code>transition-timing-function: value;</code></p>
+                </div>
+                
+                <div class="example">
+                    <h3>Ejemplo</h3>
+                    <p>Compara diferentes funciones de temporización:</p>
+                    <div class="demo-box" style="flex-direction: column; gap: 15px;">
+                        <div class="timing-demo">
+                            <div class="timing-ball linear-ball"></div>
+                            <span style="position: absolute; bottom: 15px; left: 5px; font-size: 0.7rem;">linear</span>
+                        </div>
+                        <div class="timing-demo">
+                            <div class="timing-ball ease-ball"></div>
+                            <span style="position: absolute; bottom: 15px; left: 5px; font-size: 0.7rem;">ease</span>
+                        </div>
+                        <div class="timing-demo">
+                            <div class="timing-ball cubic-ball"></div>
+                            <span style="position: absolute; bottom: 15px; left: 5px; font-size: 0.7rem;">cubic-bezier</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="code-examples">
+                    <h3>Código HTML + CSS</h3>
+                    <div class="code-container">
+                        <div class="code-block html-code">
+                            <h4>HTML</h4>
+                            <pre><code><span class="comment">&lt;!-- Comparación de timing functions --&gt;</span>
+&lt;div class="<span class="attribute">contenedor-timing</span>"&gt;
+  &lt;div class="<span class="attribute">demo-timing</span>"&gt;
+    &lt;div class="<span class="attribute">pelota linear</span>"&gt;&lt;/div&gt;
+    &lt;span&gt;linear&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="<span class="attribute">demo-timing</span>"&gt;
+    &lt;div class="<span class="attribute">pelota ease</span>"&gt;&lt;/div&gt;
+    &lt;span&gt;ease&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="<span class="attribute">demo-timing</span>"&gt;
+    &lt;div class="<span class="attribute">pelota cubic</span>"&gt;&lt;/div&gt;
+    &lt;span&gt;cubic-bezier&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                        
+                        <div class="code-block css-code">
+                            <h4>CSS</h4>
+<pre><code><span class="selector">@keyframes mover-pelota</span> {
+  <span class="value">0%, 100%</span> { <span class="property">left</span>: <span class="value">0</span>; }
+  <span class="value">50%</span> { <span class="property">left</span>: <span class="value">40px</span>; }
+}
+
+<span class="selector">.pelota</span> {
+  <span class="property">width</span>: <span class="value">20px</span>;
+  <span class="property">height</span>: <span class="value">20px</span>;
+  <span class="property">background</span>: <span class="value">#38bdf8</span>;
+  <span class="property">border-radius</span>: <span class="value">50%</span>;
+  <span class="property">position</span>: <span class="value">absolute</span>;
+  <span class="property">animation</span>: <span class="value">mover-pelota 3s infinite</span>;
+}
+
+<span class="selector">.pelota.linear</span> {
+  <span class="property">animation-timing-function</span>: <span class="value">linear</span>;
+}
+
+<span class="selector">.pelota.ease</span> {
+  <span class="property">animation-timing-function</span>: <span class="value">ease</span>;
+}
+
+<span class="selector">.pelota.cubic</span> {
+  <span class="property">animation-timing-function</span>: <span class="value">cubic-bezier(0.68, -0.55, 0.27, 1.55)</span>;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tarjeta 10: Transformaciones 3D -->
+            <div class="animation-card">
+                <div class="card-header">
+                    <h2 class="card-title">10. Transformaciones 3D</h2>
+                    <p class="card-subtitle">rotateX, rotateY, rotateZ, perspective</p>
+                </div>
+                
+                <div class="definition">
+                    <h3>Definición</h3>
+                    <p>Permiten transformar elementos en un espacio tridimensional, creando efectos de profundidad, rotación 3D y perspectiva.</p>
+                </div>
+                
+                <div class="syntax">
+                    <h3>Sintaxis</h3>
+                    <p><code>transform: rotateX(angle) rotateY(angle) translateZ(value);</code></p>
+                </div>
+                
+                <div class="example">
+                    <h3>Ejemplo</h3>
+                    <p>Rotación 3D continua:</p>
+                    <div class="demo-box">
+                        <div class="demo-element transform-3d-demo">3D</div>
+                    </div>
+                </div>
+                
+                <div class="code-examples">
+                    <h3>Código HTML + CSS</h3>
+                    <div class="code-container">
+                        <div class="code-block html-code">
+                            <h4>HTML</h4>
+                            <pre><code><span class="comment">&lt;!-- Elemento con transformación 3D --&gt;</span>
+&lt;div class="<span class="attribute">contenedor-3d</span>"&gt;
+  &lt;div class="<span class="attribute">caja 3d</span>"&gt;
+    Rotación 3D
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                        
+                        <div class="code-block css-code">
+                            <h4>CSS</h4>
+<pre><code><span class="selector">@keyframes giro-3d</span> {
+  <span class="value">0%</span> {
+    <span class="property">transform</span>: <span class="value">perspective(500px) rotateY(0)</span>;
+  }
+  <span class="value">100%</span> {
+    <span class="property">transform</span>: <span class="value">perspective(500px) rotateY(360deg)</span>;
+  }
+}
+
+<span class="selector">.caja.3d</span> {
+  <span class="property">width</span>: <span class="value">100px</span>;
+  <span class="property">height</span>: <span class="value">100px</span>;
+  <span class="property">background</span>: <span class="value">linear-gradient(135deg, #38bdf8, #818cf8)</span>;
+  <span class="property">animation</span>: <span class="value">giro-3d 4s infinite linear</span>;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <footer>
+            <p>Guía completa de animaciones CSS - Incluye código HTML y CSS para cada ejemplo</p>
+            <p>Puedes interactuar con cada demostración para ver las animaciones en acción</p>
+        </footer>
+    </div>
+
+    <script>
+        // Funciones para controlar las animaciones interactivas
+        
+        // Transformaciones
+        function toggleTransform() {
+            const demo = document.getElementById('transform-demo');
+            demo.classList.toggle('transform-active');
+        }
+        
+        // Animaciones pausables
+        function playAnimation() {
+            const demo = document.getElementById('pausable-demo');
+            demo.style.animationPlayState = 'running';
+        }
+        
+        function pauseAnimation() {
+            const demo = document.getElementById('pausable-demo');
+            demo.style.animationPlayState = 'paused';
+        }
+        
+        // Animaciones de entrada
+        function triggerEntrance() {
+            const demo = document.getElementById('entrance-demo');
+            demo.style.opacity = '0';
+            demo.classList.remove('entrance-demo');
+            
+            // Forzar reflujo para reiniciar la animación
+            void demo.offsetWidth;
+            
+            demo.classList.add('entrance-demo');
+            demo.style.opacity = '1';
+        }
+        
+        // Animaciones de salida
+        function triggerExit() {
+            const demo = document.getElementById('exit-demo');
+            demo.classList.add('exit-active');
+            
+            // Restablecer después de que termine la animación
+            setTimeout(() => {
+                demo.classList.remove('exit-active');
+            }, 1500);
+        }
+        
+        // Inicializar algunas animaciones al cargar
+        window.addEventListener('DOMContentLoaded', () => {
+            // Activar animación de entrada inicial
+            setTimeout(() => {
+                triggerEntrance();
+            }, 500);
+        });
+    </script>
+</body>
+</html>
